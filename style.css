@@ -1,0 +1,548 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    line-height: 1.6;
+    color: #F8F7FA;
+    /* Off-white for dark mode */
+    background-color: #534a66;
+    /* Rich Plum / Midnight Purple */
+}
+
+header {
+    opacity: 1;
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 90vh;
+    /* changed from height to min-height */
+    padding: 0 1rem;
+    /* added padding */
+    color: #1e1e1f;
+    background: linear-gradient(270deg, #a48dcf, #c986c9, #2A2338);
+    animation: gradientMove 10s ease infinite;
+    /* background-size: 600% 600%; */
+}
+
+/* if we want to use vertical gradient use 90deg or 270 deg */
+/* use rem instead of pixel for better accessibility and responsive design */
+
+header h1 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 600;
+}
+
+header p {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-top: 0.8rem;
+}
+
+nav {
+    position: sticky;
+    background-color: #3f3358;
+    /* Dark purple/slate for navbar */
+    width: 100%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 1rem;
+    gap: 2rem;  
+}
+
+/* display flex and justify-content center , 1 rem = 16px*/
+
+nav a {
+    text-decoration: none;
+    font-weight: bold;
+    color: #fffbfd;
+    /* Soft light purple-grey */
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+/* if we use text decoration then it will remove text link */
+
+nav a:hover {
+    background-color: #786f88;
+    /* Highlighted rich purple */
+    color: #FFF;
+    font-size: medium;
+    font-weight: bold;
+    padding: 0.8rem;
+    border-radius: 5px;
+}
+
+section {
+    padding: 5rem 1rem;
+    max-width: 1100px;
+    margin: auto;
+}
+
+section h2 {
+    text-align: center;
+    font-size: clamp(2rem, 4vw, 2.4rem);
+    margin-bottom: 3rem;
+    background: linear-gradient(to right, #b0afb4, #a892ce);
+    /* Brighter gradient for dark mode */
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent; 
+}
+
+/* -webkit-background-clip is used to give the color to text */
+
+.about {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+    grid-template-columns: 1fr 2fr;
+}
+
+.about img {
+    width: 260px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 50%;
+    border: 8px solid white;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.about p {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+/* 1fr = create column using fractional unit */
+
+/* grid-vertical
+flex-horizontal */
+
+#skills ul {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    list-style: none;
+}
+
+#skills ul li {
+    background-color: #3d3351;
+    /* Dark card color */
+    color: #F8F7FA;
+    border: 1px solid #3d324f;
+    /* Subtle border to make it pop */
+    font-weight: 800;
+    padding: 1.5rem;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+#skills li:hover {
+    transform: translateY(-10px);
+}
+
+
+.project {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.project-card {
+    background: #473d5d;
+    color: #F8F7FA;
+    border: 1px solid #3d324f;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.project-card h3 {
+    margin-bottom: 0.6rem;
+    color: #E2D9F3;
+    /* Light beautiful purple text */
+    font-weight: bold;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+}
+
+.contact-form {
+    display: flex;
+    margin: auto;
+    max-width: 500px;
+    flex-direction: column;
+    gap: 1.2rem;
+    font-weight: 600;
+}
+
+.contact-btn {
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    background: linear-gradient(to right, #714eb7, #9d8bbb);
+    /* Beautiful button matching heading */
+    color: #FFF;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 15px 30px rgba(111, 108, 108, 0.2);
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #120e1a;
+    /* Even darker than body for structure */
+    color: #e9e9ef;
+    font-size: medium;
+    font-weight: bold;
+}
+
+.modal {
+    display: none;
+    /* hidden by default */
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #2A2338;
+    color: #F8F7FA;
+    border: 1px solid #4A3C60;
+    padding: 20px;
+    width: 90%;
+    margin-bottom: 8px;
+    /*reduced gap */
+    max-width: 400px;
+    border-radius: 10px;
+    text-align: center;
+    position: relative;
+    /* ⭐ IMPORTANT */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.modal-buttons {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    padding: 5px 10px;
+    background-color: #0077ff;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.modal-content p {
+    margin-top: 0;
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.modal-content h2 {
+    margin-bottom: 0.8rem !important;
+}
+
+/* px (pixels)
+margin-bottom: 12px;
+Fixed size.
+Does NOT change if user changes browser font size.
+
+
+Why rem is Better?
+✔ Scales with user accessibility settings
+✔ More responsive
+✔ More professional
+✔ Industry standard
+If someone increases browser text size,
+rem-based layout adjusts automatically. */
+
+.close-btn {
+    float: right;
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #F8F7FA;
+    transition: color 0.2s;
+}
+
+.close-btn:hover {
+    color: #ec4899;
+}
+
+/* relative = apni original jagah se related
+absolute = kisi parent ke andar free move
+Parent = relative
+Child = absolute */
+
+/* Position relative is used to set a reference point for absolute positioned elements. */
+
+
+/* Scroll Animation */
+section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+
+    /* Header */
+    header h1 {
+        font-size: 2.6rem;
+    }
+
+    nav a {
+        font-size: 0.9rem;
+    }
+
+    /* About Section */
+    .about {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .about img {
+        width: 200px;
+        margin: 0 auto;
+    }
+
+    /* Skills Section */
+    #skills ul {
+        gap: 1rem;
+    }
+
+    #skills ul li {
+        padding: 1rem;
+        font-size: 0.85rem;
+        flex: 1 1 calc(50% - 1rem);
+        min-width: 120px;
+    }
+
+    .skill-card {
+        width: 90%;
+        max-width: 320px;
+    }
+
+    /* Project */
+    .project {
+        grid-template-columns: 1fr;
+    }
+
+    /* Modal width on mobile */
+    .modal-content {
+        width: 90%;
+    }
+
+    /* Modal buttons stack vertically */
+    .modal-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* Smaller buttons on mobile */
+    .btn {
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 2.2rem;
+    }
+
+    header p {
+        font-size: 1rem;
+    }
+
+    nav ul {
+        gap: 1rem;
+        padding: 0.5rem;
+    }
+
+    section {
+        padding: 3rem 1rem;
+    }
+
+    section h2 {
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+    }
+
+    .contact-btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+    }
+}
+
+
+/* =========================
+   ANIMATION
+========================= */
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+/* =========================
+   CONTACT SECTION
+========================= */
+.contact-form {
+    text-align: center;
+}
+
+.contact-form p {
+    margin-bottom: 1.5rem;
+    font-size: 1.05rem;
+}
+
+.contact-btn {
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    background-color: #9a9aa2;
+    color: rgb(34, 32, 32);
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+
+
+
+/* Why modal HTML footer ke upar hai?
+
+Answer:
+Modal ek global UI component hota hai jo poore page ke upar open hota hai.
+Isliye use section ke andar rakhne ke bajay page level par rakhna best practice hota hai, taaki layout aur z-index issues na aaye. */
+
+
+/* Why responsive CSS sirf kuch sections me?
+
+Answer:
+Maine media queries sirf wahi add ki jaha layout small screens par break ho raha tha, jaise about aur skills section. */
+
+
+/* Modal footer ke upar kyu rakha?”
+“Because modal is a global UI component.
+It overlays the entire page and is not tied to a specific section,
+so placing it outside sections avoids layout and z-index issues.”
+
+Modal = popup window
+✔ Poore screen ke upar open hota hai
+✔ Background blur / dark ho jata hai
+✔ Kisi ek section ka part nahi hota
+Isliye modal ko page-level element maana jata hai. */
+
+
+
+/* why we make responsive only upto skills ul section */
+
+/* Because Skills section is the first place where layout can break on small screens, so we must handle it early. */
+/* Other sections already stack naturally. */
+
+/* We add responsive code only when a layout breaks on smaller screens. */
+
+/* Simple Rule to Remember */
+/* Design first → Resize screen → If it breaks → Add responsive code */
+/* We do NOT add media queries everywhere by default. */
+
+/* How YOU Decide When to Add Responsive Code */
+/* Follow this 3-step check every time: */
+/* 1) Resize browser (or use DevTools) */
+/* 2) Ask: */
+
+/* Is content readable? */
+
+/* Is anything overflowing? */
+
+/* Is scrolling horizontal? */
+
+/* 3)If YES → add media query */
+/* If NO → don’t add yet */
+
+
+/* Adding only when needed: */
+/* Clean code */
+/* Professional */
+/* Easy to explain in viva */
+
+
+/* I added responsive CSS only where the layout needed adjustment, such as the navbar, hero section, and skills section. */
+/* Other sections adapt naturally, so additional media queries were not required.” */
+
+
+/* box-sizing: border-box ✔ (industry standard)
+
+Google font import ✔
+
+scroll-behavior: smooth ✔ (JS ki zarurat hi nahi)
+
+Flex + Grid dono ka use ✔
+
+auto-fit + minmax for projects ✔ (very good touch)
+
+Modal ke liye position: fixed + inset: 0 ✔
+
+Media query sirf jaha zarurat thi */
